@@ -1,6 +1,4 @@
-#ifdef __TEMPLATE__
 #pragma region template
-#endif
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -243,9 +241,7 @@ struct PairHash {
     }
 };
 
-#ifdef __TEMPLATE__
 #pragma endregion template
-#endif
 
 
 int main() {

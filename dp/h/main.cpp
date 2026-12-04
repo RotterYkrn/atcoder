@@ -6,8 +6,8 @@ using namespace std;
 #if __has_include(<atcoder/all>)
 #include <atcoder/all>
 using namespace atcoder;
-using mint = modint998244353;
-// using mint = modint1000000007;
+// using mint = modint998244353;
+using mint = modint1000000007;
 // using mint = modint;
 // mint::set_mod(MOD);
 #endif
@@ -245,7 +245,24 @@ struct PairHash {
 
 
 int main() {
+    inn(H, W);
+    auto S = inv<string>(H);
 
+    auto dp = mkv<mint>({H + 1, W + 1}, 0);
+    dp[1][1] = 1;
+    rep(i, H) {
+        rep(j, W) {
+            if (i == 0 && j == 0) continue;
+
+            if (S[i][j] == '.') {
+                dp[i + 1][j + 1] = dp[i][j + 1] + dp[i + 1][j];
+            } else {
+                dp[i + 1][j + 1] = 0;
+            }
+        }
+    }
+
+    print(dp[H][W].val());
 
     return 0;
 }

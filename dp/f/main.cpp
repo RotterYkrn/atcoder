@@ -251,7 +251,7 @@ int main() {
     auto dp = mkv({N + 1, M + 1});
     rep(i, N) {
         rep(j, M) {
-            if (S[i] == T[i]) {
+            if (S[i] == T[j]) {
                 chmax(dp[i + 1][j + 1], dp[i][j] + 1);
             }
             chmax(dp[i + 1][j + 1], dp[i + 1][j]);

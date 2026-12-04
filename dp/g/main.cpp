@@ -245,7 +245,33 @@ struct PairHash {
 
 
 int main() {
+    inn(N, M);
+    auto g = mkv({N,0LL});
+    rep(M) {
+        inn(x, y);
+        g[x - 1].push_back(y - 1);
+    }
 
+    auto d = mkv(N, -1);
+    auto dfs = [&](auto f, ll v) -> ll {
+        if (d[v] != -1) {
+            return d[v];
+        }
+
+        ll res = 0;
+        for (auto u : g[v]) {
+            chmax(res, f(f, u) + 1);
+        }
+
+        return d[v] = res;
+    };
+
+    ll ans = 0;
+    rep(i, N) {
+        chmax(ans, dfs(dfs, i));
+    }
+
+    print(ans);
 
     return 0;
 }

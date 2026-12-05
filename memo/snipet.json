@@ -1,4 +1,28 @@
 {
+	"MergeInterval": {
+		"prefix": "merge",
+		"body": [
+			"template<std::integral T>",
+			"vector<pair<T, T>> mergeInterval(vector<pair<T, T>> &intervals) {",
+			"\tif (intervals.empty()) return { };",
+			"\t",
+			"\tsort(intervals.begin(), intervals.end());",
+			"\tvector<pair<T, T>> merged;",
+			"\tmerged.push_back(intervals[0]);",
+			"\t",
+			"\tfor (const auto &interval : intervals) {",
+			"\t\tif (merged.back().second < interval.first) {",
+			"\t\t\tmerged.push_back(interval);",
+			"\t\t} else {",
+			"\t\t\tmerged.back().second = max(merged.back().second, interval.second);",
+			"\t\t}",
+			"\t}",
+			"\t",
+			"\treturn merged;",
+			"}"
+		],
+		"description": "区間のマージ"
+	},
 	"UnionFind-D1": {
 		"prefix": "uni1",
 		"body": [
@@ -198,7 +222,7 @@
 			"struct CumulativeSumArray1 {",
 			"\tvector<T> arr;",
 			"\t",
-			"\texplicit CumulativeSumArray1(const auto &origin) : arr(origin.size() + 1, static_cast<T>(0)) {",
+			"\texplicit CumulativeSumArray1(const vector<T> &origin) : arr(origin.size() + 1, static_cast<T>(0)) {",
 			"\t\tfor (size_t i = 0; i < origin.size(); i++) {",
 			"\t\t\tarr[i + 1] = origin[i] + arr[i];",
 			"\t\t}",
@@ -218,7 +242,7 @@
 			"struct CumulativeSumArray2 {",
 			"\tvector<vector<T>> arr;",
 			"\t",
-			"\texplicit CumulativeSumArray2(const auto &origin) : arr(origin.size() + 1,",
+			"\texplicit CumulativeSumArray2(const vector<vector<T>> &origin) : arr(origin.size() + 1,",
 			"\t\t\t\t\t\t\t\t\t\t\t\t\t\t   vector(origin[0].size() + 1, static_cast<T>(0))) {",
 			"\t\tfor (size_t i = 0; i < origin.size(); i++) {",
 			"\t\t\tfor (size_t j = 0; j < origin[0].size(); j++) {",
@@ -247,7 +271,7 @@
 			"struct CumulativeSumArray3 {",
 			"\tvector<vector<vector<T>>> arr;",
 			"\t",
-			"\texplicit CumulativeSumArray3(const auto &origin) : arr(origin.size() + 1,",
+			"\texplicit CumulativeSumArray3(const vector<vector<vector<T>>> &origin) : arr(origin.size() + 1,",
 			"\t\t\t\t\t\t\t\t\t\t\t\t\t\t   vector(origin[0].size() + 1,",
 			"\t\t\t\t\t\t\t\t\t\t\t\t\t\t   vector(origin[0][0].size() + 1, static_cast<T>(0)))) {",
 			"\t\tfor (size_t i = 0; i < origin.size(); i++) {",

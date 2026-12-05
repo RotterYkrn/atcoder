@@ -245,7 +245,26 @@ struct PairHash {
 
 
 int main() {
+    inn(N);
+    auto P = inv<double>(N);
 
+    auto dp = mkv<double>({N + 1, N + 1});
+    dp[0][0] = 1.0;
+    rep(i, N) {
+        rep(j, N + 1) {
+            if (j == 0) {
+                dp[i + 1][j] = dp[i][j] * (1.0 - P[i]);
+            } else {
+                dp[i + 1][j] = dp[i][j - 1] * P[i] + dp[i][j] * (1.0 - P[i]);
+            }
+        }
+    }
+
+    double ans = 0.0;
+    rep(j, N / 2 + 1, N + 1) {
+        ans += dp[N][j];
+    }
+    printf("%.10f\n", ans);
 
     return 0;
 }

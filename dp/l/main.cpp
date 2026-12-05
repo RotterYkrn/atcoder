@@ -245,7 +245,26 @@ struct PairHash {
 
 
 int main() {
+    inn(N);
+    auto A = inv(N);
 
+    auto dp = mkv({N + 1, N + 1});
+    rep(i, N + 1) {
+        dp[i][i] = 0;
+    }
+
+    rep(len, 1, N + 1) {
+        rep(l, N - len + 1) {
+            ll r = l + len;
+            if ((N - len) % 2 == 0) {
+                dp[l][r] = max(dp[l + 1][r] + A[l], dp[l][r - 1] + A[r - 1]);
+            } else {
+                dp[l][r] = min(dp[l + 1][r] - A[l], dp[l][r - 1] - A[r - 1]);
+            }
+        }
+    }
+
+    print(dp[0][N]);
 
     return 0;
 }

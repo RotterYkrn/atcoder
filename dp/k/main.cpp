@@ -245,7 +245,23 @@ struct PairHash {
 
 
 int main() {
+    inn(N, K);
+    auto A = inv(N);
 
+    auto dp = mkv<bool>(K + 1);
+    rep(i, 1, K + 1) {
+        rep(j, N) {
+            if (i - A[j] >= 0) {
+                dp[i] = dp[i] | !dp[i - A[j]];
+            }
+        }
+    }
+
+    if (dp[K]) {
+        print("First");
+    } else {
+        print("Second");
+    }
 
     return 0;
 }

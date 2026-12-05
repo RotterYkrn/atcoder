@@ -6,8 +6,8 @@ using namespace std;
 #if __has_include(<atcoder/all>)
 #include <atcoder/all>
 using namespace atcoder;
-using mint = modint998244353;
-// using mint = modint1000000007;
+// using mint = modint998244353;
+using mint = modint1000000007;
 // using mint = modint;
 // mint::set_mod(MOD);
 #endif
@@ -243,9 +243,38 @@ struct PairHash {
 
 #pragma endregion template
 
+template<class T>
+struct CumulativeSumArray1 {
+    vector<T> arr;
+
+    explicit CumulativeSumArray1(const vector<T> &origin) : arr(origin.size() + 1, static_cast<T>(0)) {
+        for (size_t i = 0; i < origin.size(); i++) {
+            arr[i + 1] = origin[i] + arr[i];
+        }
+    }
+
+    T query(const auto l, const auto r) const {
+        return arr[r] - arr[l];
+    }
+};
 
 int main() {
+    inn(N, K);
+    auto A = inv(N);
 
+    auto dp = mkv<mint>({N + 1, K + 1});
+    rep(i, N + 1) {
+        dp[i][0] = 1;
+    }
+
+    rep(i, N) {
+        CumulativeSumArray1 S(dp[i]);
+        rep(j, K + 1) {
+            dp[i + 1][j] = S.query(j - min(j, A[i]), j + 1);
+        }
+    }
+
+    print(dp[N][K].val());
 
     return 0;
 }

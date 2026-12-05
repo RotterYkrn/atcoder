@@ -245,7 +245,46 @@ struct PairHash {
 
 
 int main() {
+    inn(N);
+    auto A = inv(N);
 
+    ll s1 = 0, s2 = 0, s3 = 0;
+    rep(i, N) {
+        if (A[i] == 1) {
+            s1++;
+        } else if (A[i] == 2) {
+            s2++;
+        } else {
+            s3++;
+        }
+    }
+
+    auto dp = mkv<double>({310, 310, 310}, -1);
+    auto f = [&](auto f, ll i, ll j, ll k) -> double {
+        if (dp[i][j][k] >= 0.0) {
+            return dp[i][j][k];
+        }
+        if (i == 0 && j == 0 && k == 0) {
+            return 0.0;
+        }
+
+        double res = 0.0;
+        if (i > 0) {
+            res += f(f, i - 1, j, k) * i;
+        }
+        if (j > 0) {
+            res += f(f, i + 1, j - 1, k) * j;
+        }
+        if (k > 0) {
+            res += f(f, i, j + 1, k - 1) * k;
+        }
+        res += N;
+        res *= 1.0 / (i + j + k);
+
+        return dp[i][j][k] = res;
+    };
+
+    printf("%.10f\n", f(f, s1, s2, s3));
 
     return 0;
 }

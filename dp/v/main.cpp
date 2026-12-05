@@ -79,11 +79,11 @@ inline constexpr bool is_container_v = is_container<T>::value;
  mkv<type>(n or {n1,n2,...}[, init])
 ****************************************/
 template<class T = long long>
-inline auto mkv(const auto d, const T &init = T{ }) {
+inline auto mkv(const auto d, const type_identity_t<T> &init = T{ }) {
     return vector<T>(d, init);
 }
 template<class T = long long, size_t n, size_t idx = 0>
-auto mkv(const auto (&d)[n], const T &init = T{ }) {
+auto mkv(const auto (&d)[n], const type_identity_t<T> &init = T{ }) {
     if constexpr (idx < n - 1) return vector(d[idx], mkv<T, n, idx + 1>(d, init));
     else return mkv<T>(d[idx], init);
 }

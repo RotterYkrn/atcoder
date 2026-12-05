@@ -79,11 +79,11 @@ inline constexpr bool is_container_v = is_container<T>::value;
  mkv<type>(n or {n1,n2,...}[, init])
 ****************************************/
 template<class T = long long>
-inline auto mkv(const auto d, const T &init = T{ }) {
+inline auto mkv(const auto d, const type_identity_t<T> &init = T{ }) {
     return vector<T>(d, init);
 }
 template<class T = long long, size_t n, size_t idx = 0>
-auto mkv(const auto (&d)[n], const T &init = T{ }) {
+auto mkv(const auto (&d)[n], const type_identity_t<T> &init = T{ }) {
     if constexpr (idx < n - 1) return vector(d[idx], mkv<T, n, idx + 1>(d, init));
     else return mkv<T>(d[idx], init);
 }
@@ -243,9 +243,47 @@ struct PairHash {
 
 #pragma endregion template
 
+template<class T>
+struct CumulativeSumArray1 {
+    vector<T> arr;
+
+    explicit CumulativeSumArray1(const vector<T> &origin) : arr(origin.size() + 1, static_cast<T>(0)) {
+        for (size_t i = 0; i < origin.size(); i++) {
+            arr[i + 1] = origin[i] + arr[i];
+        }
+    }
+
+    T query(const auto l, const auto r) const {
+        return arr[r] - arr[l];
+    }
+};
 
 int main() {
+    inn(N);
+    auto A = inv(N);
+    CumulativeSumArray1 S(A);
 
+    auto dp = mkv({N + 1, N + 1}, -1);
+    auto f = [&](auto f, ll l, ll r) -> ll {
+        if (dp[l][r] != -1) {
+            return dp[l][r];
+        }
+
+        if (l + 1 == r) {
+            return dp[l][r] = 0;
+        }
+
+        ll res = infl;
+        rep(i, l + 1, r) {
+            chmin(res, f(f, l, i) + f(f, i, r));
+        }
+
+        return dp[l][r] = res + S.query(l, r);
+    };
+
+    print(f(f, 0, N));
+    // print(dp);
+    // print(S.arr);
 
     return 0;
 }
